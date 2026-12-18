@@ -41,6 +41,19 @@
       "desc": "",
       "ipa": "https://apps.apple.com/ru/app/id1132469380",
       "createdAt": 1797589314657
+    },
+    {
+      "id": "amxsucsnz",
+      "name": "Yota",
+      "cat": "service",
+      "status": "back",
+      "ver": "",
+      "date": "",
+      "letter": "Y",
+      "color": "#00ffff",
+      "desc": "",
+      "ipa": "https://apps.apple.com/ru/app/id6450411829",
+      "createdAt": 1797589465631
     }
   ]
 }
