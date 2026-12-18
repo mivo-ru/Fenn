@@ -17,19 +17,6 @@
       "createdAt": 998
     },
     {
-      "id": "rocket",
-      "name": "Рокетбанк",
-      "color": "#ff7a59",
-      "letter": "Р",
-      "desc": "Мобильный банк. Файл .ipa для самостоятельной подписи и установки.",
-      "ver": "",
-      "cat": "bank",
-      "status": "removed",
-      "date": "",
-      "ipa": "",
-      "createdAt": 997
-    },
-    {
       "id": "rzd",
       "name": "РЖД",
       "color": "#e21a1a",
