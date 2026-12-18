@@ -6,14 +6,14 @@
     {
       "id": "rzd",
       "name": "РЖД",
-      "color": "#e21a1a",
-      "letter": "Р",
-      "desc": "Билеты на поезда. Файл .ipa для самостоятельной подписи и установки.",
-      "ver": "",
       "cat": "service",
-      "status": "removed",
+      "status": "back",
+      "ver": "",
       "date": "",
-      "ipa": "",
+      "letter": "Р",
+      "color": "#e21a1a",
+      "desc": "Билеты на поезда. Файл .ipa для самостоятельной подписи и установки.",
+      "ipa": "https://testflight.apple.com/join/wpdw6ZEz",
       "createdAt": 996
     },
     {
