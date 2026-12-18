@@ -4,19 +4,6 @@
   },
   "apps": [
     {
-      "id": "alfa",
-      "name": "Альфа-Банк",
-      "color": "#ef3124",
-      "letter": "А",
-      "desc": "Банковское приложение. Файл .ipa для самостоятельной подписи и установки.",
-      "ver": "",
-      "cat": "bank",
-      "status": "removed",
-      "date": "",
-      "ipa": "",
-      "createdAt": 998
-    },
-    {
       "id": "rzd",
       "name": "РЖД",
       "color": "#e21a1a",
