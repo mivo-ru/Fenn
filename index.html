@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Fen Market</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#c4f76b;--ink:#0f0f0f;--card:#161616;--cink:#f4f4f4;--mut:#9b9b9b;--line:#2b2b2b;--lime:#c4f76b;--pur:#b7a4fb;--org:#ffb35c;--cy:#7be3f0;--hero:#fbffe9;--field:#232323;--ring:rgba(0,0,0,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1007;--ink:#eef5dc;--card:#1b1f12;--hero:#c4f76b;--field:#262b1b;--ring:rgba(196,247,107,.07)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1007;--ink:#eef5dc;--card:#1b1f12;--hero:#c4f76b;--field:#262b1b;--ring:rgba(196,247,107,.07)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 "Manrope","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg) repeating-radial-gradient(circle at 50% -10%,transparent 0 46px,var(--ring) 47px 48px);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.8px;color:var(--ink);text-decoration:none}
+.logo i{width:44px;height:44px;border-radius:14px;background:#111;color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:23px;box-shadow:0 6px 18px #0003}
+.me{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:4px 14px 4px 4px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
+.me b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:17px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#0f0f0f;border-radius:99px;padding:6px;z-index:10;box-shadow:0 12px 34px #0005}
+.bar a{padding:11px 20px;border-radius:99px;color:#cfcfcf;font-weight:800;font-size:14px;text-decoration:none}
+.bar a.on{background:var(--lime);color:#111}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#111;border-radius:32px;padding:26px 24px;margin-bottom:12px}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#111;font-size:34px;right:26px;top:18px}
+.hero:after{font-size:18px;right:70px;top:54px}
+.hero small{font-weight:800;opacity:.6;letter-spacing:.4px}
+.hero h1{margin:6px 0 10px;font-size:clamp(40px,11vw,66px);letter-spacing:-3px;line-height:.95;font-weight:800}
+.hero p{margin:0 0 18px;max-width:32em;font-size:15px;font-weight:500}
+.cta{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:12px 22px;font-weight:800;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{border-radius:24px;padding:14px;color:#111;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:32px;letter-spacing:-1.5px;line-height:1}.tile span{font-size:12px;font-weight:800}
+.notice{background:var(--lime);color:#111;border-radius:22px;padding:14px 18px;margin-bottom:12px;font-weight:700;font-size:14px}
+.search{width:100%;border:0;border-radius:20px;padding:16px 20px;background:var(--card);color:var(--cink);font:inherit;font-weight:500;margin-bottom:10px;outline:0}
+.chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{border:0;border-radius:99px;padding:9px 18px;background:var(--card);color:var(--cink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pur);color:#111}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.app,.panel{background:var(--card);color:var(--cink);border-radius:28px;padding:18px}
+.app{display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:13px;align-items:center}.top .g{flex:1;min-width:0}
+.ico{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:27px;color:#fff;flex:none;text-shadow:0 1px 3px #0006;box-shadow:inset 0 1px 0 #fff4,0 8px 18px #0005}
+.app h3{margin:0;font-size:18px;letter-spacing:-.4px}
+.sub{color:var(--mut);font-size:13px;font-weight:500}
+.app p{margin:0;font-size:14px;color:#d2d2d2}
+.star{border:0;background:var(--field);color:#777;width:40px;height:40px;border-radius:50%;font-size:19px;cursor:pointer}
+.star.on{background:var(--org);color:#111}
+.badge{align-self:flex-start;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800}
+.b-removed{background:#ff8a80;color:#3a0a06}.b-back{background:var(--lime);color:#17200a}
+.dl{display:block;text-align:center;background:var(--lime);color:#111;border-radius:99px;padding:13px;font-weight:800;text-decoration:none;font-size:15px}
+.dl.off{background:var(--field);color:#888;pointer-events:none}
+.empty{background:var(--card);color:var(--mut);border-radius:28px;padding:32px;text-align:center;grid-column:1/-1}
+.panel{margin-bottom:12px}.panel h2{margin:0 0 14px;font-size:22px;letter-spacing:-.6px}
+.f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f .full{grid-column:1/-1}
+label{font-size:12px;font-weight:800;color:var(--mut);display:grid;gap:5px}
+input,select,textarea{width:100%;border:0;border-radius:16px;padding:13px 15px;background:var(--field);color:var(--cink);font:inherit;font-weight:500;outline:0}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--lime)}
+input[type=color]{padding:3px;height:48px}textarea{min-height:76px;resize:vertical}
+.btn{border:0;border-radius:99px;padding:13px 22px;background:var(--lime);color:#111;font:inherit;font-weight:800;cursor:pointer}
+.btn.g{background:var(--field);color:#eee}.btn.d{background:#ff8a80;color:#3a0a06}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item{flex-wrap:wrap}.item .grow{flex:1 1 100px;min-width:0}.item b{display:block}.item .btn{padding:9px 15px;font-size:13px}
+.msg{color:var(--lime);font-size:14px;font-weight:700;min-height:20px;margin:4px 6px 10px}
+.ava{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:46px;box-shadow:0 10px 26px #0004}
+.emo{display:flex;gap:8px;flex-wrap:wrap}.emo button{width:46px;height:46px;border-radius:15px;border:2px solid transparent;background:var(--field);font-size:23px;cursor:pointer}
+.emo button.on{border-color:var(--lime)}
+.pcard{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.pcard h2{margin:0;font-size:28px;letter-spacing:-1px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#777;margin-right:8px}.dot.ok{background:var(--lime)}.dot.bad{background:#ff8a80}
+.note{color:var(--mut);font-size:12px;font-weight:500;margin-top:10px}
+
+.rowapp{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--cink);border-radius:26px;padding:14px 16px;cursor:pointer;border:0;width:100%;text-align:left;font:inherit;transition:transform .15s}
+.rowapp:active{transform:scale(.98)}
+.rowapp .g{flex:1;min-width:0}.rowapp h3{margin:0;font-size:17px;letter-spacing:-.3px}
+.pill{border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.b-removed{background:#ff8a80;color:#3a0a06}.b-back{background:var(--lime);color:#17200a}
+.rows{display:grid;gap:10px}
+#sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sh-bg{position:absolute;inset:0;background:#000a;backdrop-filter:blur(4px)}
+.sh{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);color:var(--cink);border-radius:34px 34px 0 0;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:640px){#sheet{align-items:center}.sh{border-radius:34px}}
+.sh-h{position:relative;display:grid;place-items:center;padding:42px 20px 30px;color:#111}
+.sh-h .ico{width:112px;height:112px;border-radius:32px;font-size:54px}
+.sh-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:#0002;color:#111;font-size:18px;cursor:pointer}
+.ipa{position:absolute;right:18px;bottom:14px;background:#111;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.sh-b{padding:22px 22px 26px}.sh-b h2{margin:2px 0 14px;font-size:34px;letter-spacing:-1.5px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.meta div{background:var(--field);border-radius:18px;padding:10px 12px;font-weight:800;font-size:14px}.meta span{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.sh-b p{color:#d2d2d2;font-size:15px;margin:0 0 16px}
+.big{display:block;text-align:center;background:var(--lime);color:#111;border-radius:99px;padding:17px;font-weight:800;font-size:17px;text-decoration:none}
+.big.off{background:var(--field);color:#888;pointer-events:none}
+.steps{counter-reset:s;display:grid;gap:12px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.stp:before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:800}
+.stp b{display:block;margin-bottom:6px}
+a.btn{display:inline-block;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><i>🏦</i>Fen Market</a>
+    <a class="me" href="#profile"><b id="me-a">＋</b><span id="me-n">Войти</span></a>
+  </header>
+
+  <main id="pub">
+    <section class="hero">
+      <small>ДЛЯ iOS</small>
+      <h1>Fen<br>Market</h1>
+      <p id="tag">Каталог приложений, удалённых из App Store. Узнавай, когда они пропали или вернулись, и скачивай IPA для iPhone.</p>
+      <a class="cta" href="#profile" id="cta">Создать профиль</a>
+    </section>
+    <div class="tiles">
+      <div class="tile" style="background:var(--pur)"><span>В каталоге</span><b id="s-all">0</b></div>
+      <div class="tile" style="background:var(--org)"><span>Удалено</span><b id="s-rem">0</b></div>
+      <div class="tile" style="background:var(--cy)"><span>Вернулось</span><b id="s-back">0</b></div>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+    <input class="search" id="q" type="search" placeholder="Найти банк или приложение" autocomplete="off">
+    <div class="chips" id="chips">
+      <button class="chip" data-c="all" aria-pressed="true">Все</button>
+      <button class="chip" data-c="bank" aria-pressed="false">Банки</button>
+      <button class="chip" data-c="service" aria-pressed="false">Сервисы</button>
+      <button class="chip" data-c="fav" aria-pressed="false">★ Избранное</button>
+    </div>
+    <div class="rows" id="list"></div>
+  </main>
+
+  <main id="profile" hidden>
+    <section class="panel" id="reg">
+      <h2>Регистрация</h2>
+      <div class="f">
+        <label class="full">Ник<input id="r-name" maxlength="24" placeholder="Как вас называть"></label>
+        <label class="full">Аватар<div class="emo" id="r-emo"></div></label>
+        <label>Цвет профиля<input id="r-color" type="color" value="#b7a4fb"></label>
+        <label>Telegram (по желанию)<input id="r-tg" placeholder="@username"></label>
+      </div>
+      <div class="row"><button class="btn" id="r-go">Создать профиль</button></div>
+      <div class="msg" id="r-msg"></div>
+      <div class="note">Профиль хранится в этом браузере: так можно отмечать избранное и видеть, когда приложение вернулось.</div>
+    </section>
+    <div id="me-body" hidden>
+      <section class="panel">
+        <div class="pcard"><div class="ava" id="m-ava"></div><div><h2 id="m-name"></h2><div class="sub" id="m-sub"></div></div></div>
+        <div class="row"><button class="btn g" id="m-out">Удалить профиль</button></div>
+      </section>
+      <section class="panel"><h2>Избранное</h2><div class="rows" id="favs"></div></section>
+    </div>
+  </main>
+
+  <main id="adm" hidden>
+    <section class="panel" id="gate">
+      <h2>Вход для админа</h2>
+      <label>Код доступа<input id="code" type="password" autocomplete="off" placeholder="Введите код"></label>
+      <div class="row"><button class="btn" id="login">Войти</button></div>
+      <div class="msg" id="gmsg"></div>
+    </section>
+    <div id="adminBody" hidden>
+      <section class="panel">
+        <h2>Подключение к GitHub</h2>
+        <div class="steps">
+          <div class="stp"><div><b>Создайте токен</b><a class="btn" id="c-new" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=public_repo&description=Fen%20Market">Открыть GitHub →</a><div class="note">Форма уже заполнена. Внизу страницы нажмите «Generate token» и скопируйте токен (начинается с ghp_).</div></div></div>
+          <div class="stp"><div><b>Вставьте токен сюда</b><div class="f"><label>Токен<input id="c-token" type="password" autocomplete="off" placeholder="ghp_…"></label><label>Название репозитория<input id="c-repo" placeholder="fen-market"></label></div></div></div>
+          <div class="stp"><div><b>Подключите</b><div class="row" style="margin-top:0"><button class="btn" id="c-go">Подключить</button><button class="btn g" id="mk-repo" hidden>Создать репозиторий</button><button class="btn g" id="mk-pub" hidden>Опубликовать сайт</button></div></div></div>
+        </div>
+        <div class="row"><button class="btn g" id="logout">Выйти из админки</button></div>
+        <div class="note"><span class="dot" id="dot"></span><span id="conn">Не подключено</span></div>
+        <div class="note" id="site-link"></div>
+      </section>
+      <section class="panel">
+        <h2 id="formTitle">Добавить приложение</h2>
+        <div class="f">
+          <label class="full">Название<input id="f-name" placeholder="Т-Банк"></label>
+          <label>Тип<select id="f-cat"><option value="bank">Банк</option><option value="service">Сервис</option></select></label>
+          <label>Статус<select id="f-status"><option value="removed">Удалено из App Store</option><option value="back">Вернулось в App Store</option></select></label>
+          <label>Версия<input id="f-ver" placeholder="7.15.0"></label>
+          <label>Дата<input id="f-date" type="date"></label>
+          <label>Буква на иконке<input id="f-letter" maxlength="2"></label>
+          <label>Цвет иконки<input id="f-color" type="color" value="#f5c518"></label>
+          <label class="full">Описание<textarea id="f-desc"></textarea></label>
+          <label class="full">Ссылка на IPA (https)<input id="f-ipa" type="url" placeholder="https://…"></label>
+        </div>
+        <div class="row"><button class="btn" id="save">Добавить</button><button class="btn g" id="cancel" hidden>Отмена</button></div>
+      </section>
+      <div class="msg" id="msg"></div>
+      <section class="panel"><h2>Все приложения</h2><div id="alist"></div></section>
+      <section class="panel">
+        <h2>Текст на главной</h2>
+        <label>Подзаголовок<textarea id="pf-bio"></textarea></label>
+        <div class="row"><button class="btn g" id="pf-save">Сохранить текст</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="sheet" hidden><div class="sh-bg" id="sh-bg"></div><div class="sh" id="sh"></div></div>
+<nav class="bar"><a href="#" id="n-pub">Каталог</a><a href="#profile" id="n-profile">Профиль</a><a href="#admin" id="n-adm">Админ</a></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v)}for(const c of k.flat())if(c!=null)e.append(c);return e};
+const safe=u=>/^https:\/\//i.test(u||'')?u:null;
+const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888';
+const fmt=d=>{const t=new Date(d);return d&&!isNaN(t)?t.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''};
+const HASH='c712e7b3c13245ab981e57d769b8086f805a2d63bbca37836e2de751949e95f4';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let data,q='',cat='all',editId=null,delId=null,unlocked=false,emo='🦊';
+let user=null;try{user=JSON.parse(ls.get('fm_user'))}catch{}
+try{unlocked=sessionStorage.getItem('fm_ok')==='1'}catch{}
+const SEED=[["sber","Сбербанк","#21a038","С","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["tbank","Т-Банк","#f5c518","Т","Банковское приложение. Файл .ipa для самостоятельной подписи и установки.","7.15.0"],["alfa","Альфа-Банк","#ef3124","А","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["rocket","Рокетбанк","#ff7a59","Р","Мобильный банк. Файл .ipa для самостоятельной подписи и установки."],["rzd","РЖД","#e21a1a","Р","Билеты на поезда. Файл .ipa для самостоятельной подписи и установки.","","service"]].map((x,i)=>({id:x[0],name:x[1],color:x[2],letter:x[3],desc:x[4],ver:x[5]||'',cat:x[6]||'bank',status:'removed',date:'',ipa:'',createdAt:1000-i}));
+const DEF={site:{bio:'Каталог приложений, удалённых из App Store. Узнавай, когда они пропали или вернулись, и скачивай IPA для iPhone.'},apps:SEED};
+const EMO=['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐵'];
+
+/* ---------- GitHub ---------- */
+const B='https://api.github.com';
+const cfg=()=>{let l={};try{l=JSON.parse(ls.get('fm_cfg'))||{}}catch{}
+  const gh=location.hostname.endsWith('github.io'),o=gh?location.hostname.split('.')[0]:'';
+  return{owner:l.owner||o,repo:l.repo||(gh?(location.pathname.split('/')[1]||location.hostname):''),branch:l.branch||'main',token:l.token||''}};
+const GH=(c,raw)=>({Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{})});
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const norm=j=>j&&Array.isArray(j.apps)?{site:j.site||j.profile||{bio:''},apps:j.apps}:DEF;
+const say=t=>$('#msg').textContent=t;
+function setConn(t,ok){$('#conn').textContent=t;$('#dot').className='dot '+(ok?'ok':'bad')}
+
+async function load(){
+  const c=cfg();let j=null;
+  if(c.owner&&c.repo){
+    for(const tok of c.token?[true,false]:[false]){
+      try{const r=await fetch(`${B}/repos/${c.owner}/${c.repo}/contents/apps.json?ref=${encodeURIComponent(c.branch)}`,{headers:GH(tok?c:{},true),cache:'no-store'});if(r.ok){j=await r.json();break}}catch{}
+    }
+  }
+  if(!j){try{const r=await fetch('apps.json?v='+Date.now());if(r.ok)j=await r.json()}catch{}}
+  if(!j){try{j=JSON.parse(ls.get('fm_cache'))}catch{}}
+  if(j)ls.set('fm_cache',JSON.stringify(j));
+  data=norm(j);renderAll();
+}
+async function putFile(c,path,text,note){
+  const u=`${B}/repos/${c.owner}/${c.repo}/contents/${path}`;let sha;
+  const g=await fetch(u+'?ref='+encodeURIComponent(c.branch),{headers:GH(c)});
+  if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub '+g.status+': проверьте токен и название репозитория');
+  const p=await fetch(u,{method:'PUT',headers:GH(c),body:JSON.stringify({message:note,branch:c.branch,sha,content:b64(text)})});
+  if(!p.ok)throw new Error('GitHub '+p.status+': у токена нет права записи');
+}
+async function commit(next,note){
+  const c=cfg();if(!c.token||!c.owner||!c.repo)throw new Error('сначала подключите GitHub (шаги выше)');
+  await putFile(c,'apps.json',JSON.stringify({site:next.site,apps:next.apps},null,2),note);
+  data=next;ls.set('fm_cache',JSON.stringify(next));renderAll();
+}
+async function run(next,note,ok){say('Отправляю на GitHub…');try{await commit(next,note);say('✓ '+ok);return true}catch(e){say('Ошибка: '+e.message);return false}}
+
+async function connect(){
+  const token=$('#c-token').value.trim()||cfg().token,repo=$('#c-repo').value.trim()||cfg().repo||'fen-market';
+  if(!token)return setConn('Вставьте токен на шаге 2',false);
+  setConn('Проверяю…',false);$('#mk-repo').hidden=true;$('#mk-pub').hidden=true;
+  try{
+    const r=await fetch(B+'/user',{headers:GH({token})});
+    if(r.status===401)return setConn('Токен не подходит или просрочен. Создайте новый на шаге 1',false);
+    if(!r.ok)return setConn('GitHub ответил '+r.status,false);
+    const owner=(await r.json()).login;
+    const rr=await fetch(`${B}/repos/${owner}/${repo}`,{headers:GH({token})});
+    if(rr.status===404){ls.set('fm_cfg',JSON.stringify({owner,repo,branch:'main',token}));setConn(`Вы вошли как ${owner}. Репозитория «${repo}» ещё нет: нажмите «Создать репозиторий»`,false);$('#mk-repo').hidden=false;return}
+    const j=await rr.json(),branch=j.default_branch||'main';
+    ls.set('fm_cfg',JSON.stringify({owner,repo,branch,token}));
+    const w=!!(j.permissions&&j.permissions.push);
+    setConn(w?`Подключено: ${owner}/${repo}. Запись разрешена`:'Репозиторий найден, но у токена нет права записи. Создайте токен заново по ссылке на шаге 1',w);
+    if(w){$('#mk-pub').hidden=false;$('#site-link').textContent=`Адрес сайта: https://${owner}.github.io/${repo}/`;load()}
+  }catch{setConn('Нет связи с GitHub',false)}
+}
+async function mkRepo(){
+  const c=cfg();say('Создаю репозиторий…');
+  try{
+    const r=await fetch(B+'/user/repos',{method:'POST',headers:GH(c),body:JSON.stringify({name:c.repo,description:'Fen Market',auto_init:true})});
+    if(!r.ok&&r.status!==422)throw new Error('GitHub '+r.status);
+    await new Promise(x=>setTimeout(x,1500));await connect();
+    await putFile(cfg(),'apps.json',JSON.stringify({site:data.site,apps:data.apps},null,2),'Первый запуск');
+    say('✓ Репозиторий создан. Теперь нажмите «Опубликовать сайт».');
+  }catch(e){say('Ошибка: '+e.message)}
+}
+async function mkPub(){
+  const c=cfg();say('Публикую сайт…');
+  try{
+    const src=await(await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
+    await putFile(c,'index.html',src,'Fen Market: сайт');
+    const r=await fetch(`${B}/repos/${c.owner}/${c.repo}/pages`,{method:'POST',headers:GH(c),body:JSON.stringify({source:{branch:c.branch,path:'/'}})});
+    if(!r.ok&&r.status!==409&&r.status!==422)throw new Error('не удалось включить Pages ('+r.status+')');
+    say('✓ Готово. Сайт откроется по адресу ниже через 1–2 минуты.');
+  }catch(e){say('Ошибка: '+e.message)}
+}
+const check=()=>{if(cfg().token)connect()};
+
+/* ---------- маршруты ---------- */
+function route(){
+  const r=location.hash.slice(1),k={admin:'adm',profile:'profile'}[r]||'pub';
+  for(const id of ['pub','profile','adm'])$('#'+id).hidden=id!==k;
+  $('#n-pub').className=k==='pub'?'on':'';$('#n-profile').className=k==='profile'?'on':'';$('#n-adm').className=k==='adm'?'on':'';
+  $('#gate').hidden=unlocked;$('#adminBody').hidden=!unlocked;scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- каталог ---------- */
+const sorted=()=>[...data.apps].sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
+const icon=a=>h('div',{class:'ico',style:`background:linear-gradient(145deg,${col(a.color)},color-mix(in srgb,${col(a.color)} 55%,#000))`},(a.letter||a.name||'?').slice(0,2));
+const isFav=id=>!!(user&&user.favs.includes(id));
+function toggleFav(id){
+  if(!user){closeSheet();location.hash='#profile';return}
+  user.favs=isFav(id)?user.favs.filter(x=>x!==id):[...user.favs,id];ls.set('fm_user',JSON.stringify(user));renderPub();renderProfile();
+}
+function rowApp(a){return h('button',{class:'rowapp',onclick:()=>openSheet(a)},icon(a),
+  h('div',{class:'g'},h('h3',{},a.name),h('div',{class:'sub'},(a.cat==='service'?'Сервис':'Банк')+(a.ver?' · '+a.ver:''))),
+  isFav(a.id)?h('span',{style:'color:var(--org)'},'★'):null,
+  h('span',{class:'pill '+(a.status==='back'?'b-back':'b-removed')},a.status==='back'?'Вернулось':'Удалено'))}
+function openSheet(a){
+  const u=safe(a.ipa),back=a.status==='back',c=col(a.color);
+  $('#sh').replaceChildren(
+    h('div',{class:'sh-h',style:`background:linear-gradient(160deg,${c},color-mix(in srgb,${c} 55%,#fff))`},h('button',{class:'sh-x',onclick:closeSheet},'✕'),icon(a),h('span',{class:'ipa'},'.ipa')),
+    h('div',{class:'sh-b'},h('div',{class:'sub'},'Приложение для iOS'),h('h2',{},a.name),
+      h('div',{class:'meta'},h('div',{},h('span',{},'Версия'),a.ver||'—'),h('div',{},h('span',{},'Тип'),a.cat==='service'?'Сервис':'Банк'),h('div',{},h('span',{},back?'Вернулось':'Удалено'),fmt(a.date)||'—')),
+      a.desc?h('p',{},a.desc):null,
+      h('a',{class:'big'+(u?'':' off'),href:u||null,target:'_blank',rel:'noopener noreferrer'},u?'Скачать IPA ⤓':'Ссылка скоро появится'),
+      h('div',{class:'row'},h('button',{class:'btn g',onclick:()=>{toggleFav(a.id);if(user)openSheet(a)}},isFav(a.id)?'★ В избранном':'☆ В избранное'))));
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';
+}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
+$('#sh-bg').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function renderPub(){
+  const all=sorted(),rem=all.filter(a=>a.status!=='back').length;
+  $('#s-all').textContent=all.length;$('#s-rem').textContent=rem;$('#s-back').textContent=all.length-rem;
+  if(data.site&&data.site.bio)$('#tag').textContent=data.site.bio;
+  $('#cta').hidden=!!user;
+  const bk=user?all.filter(a=>isFav(a.id)&&a.status==='back'):[];
+  $('#notice').hidden=!bk.length;if(bk.length)$('#notice').textContent='Из избранного вернулось в App Store: '+bk.map(a=>a.name).join(', ');
+  const s=q.trim().toLowerCase(),box=$('#list');box.replaceChildren();
+  const list=all.filter(a=>(cat==='all'||(cat==='fav'?isFav(a.id):a.cat===cat))&&(!s||(a.name+' '+(a.desc||'')).toLowerCase().includes(s)));
+  if(!list.length)box.append(h('div',{class:'empty'},all.length?(cat==='fav'?'В избранном пока пусто':'Ничего не найдено'):'Пока пусто. Новые приложения появятся здесь.'));
+  for(const a of list)box.append(rowApp(a));
+}
+
+/* ---------- профиль пользователя ---------- */
+function drawEmo(){const b=$('#r-emo');b.replaceChildren();for(const e of EMO)b.append(h('button',{class:e===emo?'on':'',type:'button',onclick:()=>{emo=e;drawEmo()}},e))}
+function renderProfile(){
+  $('#reg').hidden=!!user;$('#me-body').hidden=!user;
+  $('#me-a').textContent=user?user.emoji:'＋';$('#me-n').textContent=user?user.name:'Войти';
+  if(!user)return;
+  const av=$('#m-ava');av.textContent=user.emoji;av.style.background=col(user.color);
+  $('#m-name').textContent=user.name;
+  $('#m-sub').textContent='В Fen Market с '+fmt(user.joined)+(user.tg?' · '+user.tg:'');
+  const f=$('#favs');f.replaceChildren();
+  const mine=data.apps.filter(a=>isFav(a.id));
+  if(!mine.length)f.append(h('div',{class:'empty'},'Нажмите ★ у приложения в каталоге, и оно появится здесь'));
+  for(const a of mine)f.append(rowApp(a));
+}
+$('#r-go').onclick=()=>{
+  const n=$('#r-name').value.trim();if(n.length<2){$('#r-msg').textContent='Ник должен быть от 2 символов';return}
+  user={name:n,emoji:emo,color:$('#r-color').value,tg:$('#r-tg').value.trim().slice(0,40),joined:Date.now(),favs:[]};
+  ls.set('fm_user',JSON.stringify(user));$('#r-msg').textContent='';renderAll();location.hash='';
+};
+$('#m-out').onclick=()=>{if(!confirm('Удалить профиль и избранное на этом устройстве?'))return;user=null;ls.del('fm_user');renderAll()};
+
+/* ---------- админка ---------- */
+function renderAdmin(){
+  const box=$('#alist');box.replaceChildren();const all=sorted();
+  if(!all.length){box.append(h('div',{class:'sub'},'Пока ничего нет.'));return}
+  for(const a of all)box.append(h('div',{class:'item'},icon(a),
+    h('div',{class:'grow'},h('b',{},a.name),h('span',{class:'sub'},a.status==='back'?'Вернулось':'Удалено')),
+    h('div',{style:'display:flex;gap:6px;flex:none'},h('button',{class:'btn g',onclick:()=>edit(a)},'Изменить'),
+    h('button',{class:'btn '+(delId===a.id?'d':'g'),onclick:()=>del(a)},delId===a.id?'Точно?':'Удалить'))));
+}
+const F=['name','cat','status','ver','date','letter','color','desc','ipa'];
+const dflt=k=>k==='color'?'#f5c518':k==='cat'?'bank':k==='status'?'removed':'';
+function edit(a){editId=a.id;for(const k of F)$('#f-'+k).value=a[k]||dflt(k);$('#formTitle').textContent='Изменить приложение';$('#save').textContent='Сохранить';$('#cancel').hidden=false;scrollTo({top:0,behavior:'smooth'})}
+function reset(){editId=null;for(const k of F)$('#f-'+k).value=dflt(k);$('#formTitle').textContent='Добавить приложение';$('#save').textContent='Добавить';$('#cancel').hidden=true}
+async function del(a){if(delId!==a.id){delId=a.id;renderAdmin();return}delId=null;await run({...data,apps:data.apps.filter(x=>x.id!==a.id)},'Удалено: '+a.name,'Удалено. Сайт обновится сразу.')}
+$('#cancel').onclick=reset;
+$('#save').onclick=async()=>{
+  const v=k=>$('#f-'+k).value.trim();
+  if(!v('name'))return say('Укажите название');
+  if(v('ipa')&&!safe(v('ipa')))return say('Ссылка должна начинаться с https://');
+  const old=data.apps.find(a=>a.id===editId),id=editId||'a'+Date.now().toString(36);
+  const d={id,name:v('name'),cat:v('cat'),status:v('status'),ver:v('ver'),date:v('date'),letter:v('letter')||v('name')[0].toUpperCase(),color:v('color'),desc:v('desc'),ipa:v('ipa'),createdAt:old?old.createdAt:Date.now()};
+  const apps=old?data.apps.map(a=>a.id===id?d:a):[...data.apps,d];
+  if(await run({...data,apps},(old?'Изменено: ':'Добавлено: ')+d.name,(old?'Сохранено':'Добавлено')+'. Сайт обновится сразу.'))reset();
+};
+$('#pf-save').onclick=()=>run({...data,site:{bio:$('#pf-bio').value.trim()}},'Обновлён текст','Текст сохранён.');
+$('#c-go').onclick=connect;$('#mk-repo').onclick=mkRepo;$('#mk-pub').onclick=mkPub;
+$('#logout').onclick=()=>{unlocked=false;try{sessionStorage.removeItem('fm_ok')}catch{}route()};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function login(){
+  let ok=false;try{ok=(await sha($('#code').value))===HASH}catch{}
+  if(!ok){$('#gmsg').textContent='Неверный код';return}
+  unlocked=true;try{sessionStorage.setItem('fm_ok','1')}catch{}
+  $('#code').value='';$('#gmsg').textContent='';fillAdmin();route();check();
+}
+$('#login').onclick=login;$('#code').onkeydown=e=>{if(e.key==='Enter')login()};
+function fillAdmin(){const c=cfg();$('#c-repo').value=c.repo||'';$('#c-token').value=c.token;$('#pf-bio').value=(data.site&&data.site.bio)||''}
+
+function renderAll(){renderPub();renderProfile();renderAdmin();fillAdmin()}
+$('#q').oninput=e=>{q=e.target.value;renderPub()};
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderPub()};
+
+data=DEF;drawEmo();route();renderAll();load();if(unlocked)check();
+</script>
+</body>
+</html>
