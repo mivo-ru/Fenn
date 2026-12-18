@@ -15,6 +15,19 @@
       "date": "",
       "ipa": "",
       "createdAt": 996
+    },
+    {
+      "id": "amxsu29j4",
+      "name": "Вьвь",
+      "cat": "bank",
+      "status": "back",
+      "ver": "10",
+      "date": "2026-12-12",
+      "letter": "К",
+      "color": "#f5c518",
+      "desc": "Члвлвлды",
+      "ipa": "",
+      "createdAt": 1797588974273
     }
   ]
 }
