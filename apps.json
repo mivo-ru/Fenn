@@ -21,19 +21,6 @@
       "createdAt": 996
     },
     {
-      "id": "amxsu6ck9",
-      "name": "Газпромбанк",
-      "cat": "bank",
-      "status": "removed",
-      "ver": "",
-      "date": "2026-12-19",
-      "letter": "Г",
-      "color": "#f5c518",
-      "desc": "",
-      "ipa": "https://apps.apple.com/ru/app/id6756964185",
-      "createdAt": 1797589164825
-    },
-    {
       "id": "amxsu9k68",
       "name": "Дом ру",
       "cat": "service",
