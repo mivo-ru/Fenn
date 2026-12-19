@@ -4,120 +4,128 @@
 <meta charset="utf-8">
 <title>Fen Market</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fen Market">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
 <style>
-:root{--bg:#c4f76b;--ink:#0f0f0f;--card:#161616;--cink:#f4f4f4;--mut:#9b9b9b;--line:#2b2b2b;--lime:#c4f76b;--pur:#b7a4fb;--org:#ffb35c;--cy:#7be3f0;--hero:#fbffe9;--field:#232323;--ring:rgba(0,0,0,.07);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1007;--ink:#eef5dc;--card:#1b1f12;--hero:#c4f76b;--field:#262b1b;--ring:rgba(196,247,107,.07)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1007;--ink:#eef5dc;--card:#1b1f12;--hero:#c4f76b;--field:#262b1b;--ring:rgba(196,247,107,.07)}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.45 "Manrope","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg) repeating-radial-gradient(circle at 50% -10%,transparent 0 46px,var(--ring) 47px 48px);background-attachment:fixed}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+:root{color-scheme:dark;--bg:#000;--card:#0f0f0f;--c2:#181818;--line:#222;--lime:#b8ff3a;--ink:#f5f5f5;--mut:#8c8c8c;--glow:rgba(184,255,58,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:16px/1.45 "Manrope","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(640px 320px at 50% -90px,var(--glow),transparent 70%),#000;background-attachment:fixed;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:14px 16px 130px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.8px;color:var(--ink);text-decoration:none}
-.logo i{width:44px;height:44px;border-radius:14px;background:#111;color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:23px;box-shadow:0 6px 18px #0003}
-.me{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:4px 14px 4px 4px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
-.me b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:17px}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#0f0f0f;border-radius:99px;padding:6px;z-index:10;box-shadow:0 12px 34px #0005}
-.bar a{padding:11px 20px;border-radius:99px;color:#cfcfcf;font-weight:800;font-size:14px;text-decoration:none}
-.bar a.on{background:var(--lime);color:#111}
-.hero{position:relative;overflow:hidden;background:var(--hero);color:#111;border-radius:32px;padding:26px 24px;margin-bottom:12px}
-.hero:before,.hero:after{content:"✦";position:absolute;color:#111;font-size:34px;right:26px;top:18px}
-.hero:after{font-size:18px;right:70px;top:54px}
-.hero small{font-weight:800;opacity:.6;letter-spacing:.4px}
-.hero h1{margin:6px 0 10px;font-size:clamp(40px,11vw,66px);letter-spacing:-3px;line-height:.95;font-weight:800}
-.hero p{margin:0 0 18px;max-width:32em;font-size:15px;font-weight:500}
-.cta{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:12px 22px;font-weight:800;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.tile{border-radius:24px;padding:14px;color:#111;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
-.tile b{font-size:32px;letter-spacing:-1.5px;line-height:1}.tile span{font-size:12px;font-weight:800}
-.notice{background:var(--lime);color:#111;border-radius:22px;padding:14px 18px;margin-bottom:12px;font-weight:700;font-size:14px}
-.search{width:100%;border:0;border-radius:20px;padding:16px 20px;background:var(--card);color:var(--cink);font:inherit;font-weight:500;margin-bottom:10px;outline:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.6px;color:var(--ink);text-decoration:none}
+.logo img{width:48px;height:48px;object-fit:contain}
+.me{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px 4px 4px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
+.me b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#000;font-size:16px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;background:#0c0c0cee;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:5px;z-index:10;box-shadow:0 10px 40px #000}
+.bar a{position:relative;padding:11px 18px;border-radius:99px;color:#bbb;font-weight:800;font-size:14px;text-decoration:none}
+.bar a.on{background:var(--lime);color:#000}
+.bdg{position:absolute;top:2px;right:4px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#000;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#141a08,#070707 60%);border:1px solid #2a3a10;border-radius:30px;padding:24px;margin-bottom:12px;box-shadow:0 0 60px -20px var(--glow)}
+.hero img{width:104px;height:104px;object-fit:contain;margin:-6px 0 4px -6px;display:block}
+.hero small{font-weight:800;color:var(--lime);letter-spacing:.6px}
+.hero h1{margin:4px 0 8px;font-size:clamp(38px,10vw,58px);letter-spacing:-2.5px;line-height:1;font-weight:800}
+.hero p{margin:0 0 16px;max-width:32em;font-size:15px;color:#cfcfcf}
+.cta{display:inline-block;background:var(--lime);color:#000;border-radius:99px;padding:13px 22px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.cta.o{background:transparent;color:var(--lime);border:1px solid var(--lime)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.tile b{display:block;font-size:30px;letter-spacing:-1.5px;color:var(--lime);line-height:1.1}.tile span{font-size:12px;font-weight:700;color:var(--mut)}
+.notice{background:var(--lime);color:#000;border-radius:20px;padding:13px 18px;margin-bottom:12px;font-weight:800;font-size:14px}
+.search{width:100%;border:1px solid var(--line);border-radius:20px;padding:15px 18px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;margin-bottom:10px;outline:0}
+.search:focus{border-color:var(--lime)}
 .chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.chip{border:0;border-radius:99px;padding:9px 18px;background:var(--card);color:var(--cink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--pur);color:#111}
-.grid{display:grid;gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.app,.panel{background:var(--card);color:var(--cink);border-radius:28px;padding:18px}
-.app{display:flex;flex-direction:column;gap:10px}
-.top{display:flex;gap:13px;align-items:center}.top .g{flex:1;min-width:0}
-.ico{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:27px;color:#fff;flex:none;text-shadow:0 1px 3px #0006;box-shadow:inset 0 1px 0 #fff4,0 8px 18px #0005}
-.app h3{margin:0;font-size:18px;letter-spacing:-.4px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:8px 16px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:#000;border-color:var(--lime)}
+.rows{display:grid;gap:10px}
+.rowapp{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:24px;padding:13px 15px;cursor:pointer;width:100%;text-align:left;font:inherit;transition:transform .12s,border-color .12s}
+.rowapp:active{transform:scale(.98);border-color:var(--lime)}
+.rowapp .g{flex:1;min-width:0}.rowapp h3{margin:0;font-size:17px;letter-spacing:-.3px}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:25px;color:var(--lime);flex:none;background:linear-gradient(145deg,#1b1b1b,#0a0a0a);border:1px solid #2c3a14;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
 .sub{color:var(--mut);font-size:13px;font-weight:500}
-.app p{margin:0;font-size:14px;color:#d2d2d2}
-.star{border:0;background:var(--field);color:#777;width:40px;height:40px;border-radius:50%;font-size:19px;cursor:pointer}
-.star.on{background:var(--org);color:#111}
-.badge{align-self:flex-start;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800}
-.b-removed{background:#ff8a80;color:#3a0a06}.b-back{background:var(--lime);color:#17200a}
-.dl{display:block;text-align:center;background:var(--lime);color:#111;border-radius:99px;padding:13px;font-weight:800;text-decoration:none;font-size:15px}
-.dl.off{background:var(--field);color:#888;pointer-events:none}
-.empty{background:var(--card);color:var(--mut);border-radius:28px;padding:32px;text-align:center;grid-column:1/-1}
-.panel{margin-bottom:12px}.panel h2{margin:0 0 14px;font-size:22px;letter-spacing:-.6px}
+.pill{border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.b-removed{border:1px solid #444;color:#cfcfcf}.b-back{background:var(--lime);color:#000}
+.empty{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:24px;padding:30px;text-align:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;margin-bottom:12px}
+.panel h2{margin:0 0 14px;font-size:21px;letter-spacing:-.5px}
 .f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f .full{grid-column:1/-1}
 label{font-size:12px;font-weight:800;color:var(--mut);display:grid;gap:5px}
-input,select,textarea{width:100%;border:0;border-radius:16px;padding:13px 15px;background:var(--field);color:var(--cink);font:inherit;font-weight:500;outline:0}
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--lime)}
-input[type=color]{padding:3px;height:48px}textarea{min-height:76px;resize:vertical}
-.btn{border:0;border-radius:99px;padding:13px 22px;background:var(--lime);color:#111;font:inherit;font-weight:800;cursor:pointer}
-.btn.g{background:var(--field);color:#eee}.btn.d{background:#ff8a80;color:#3a0a06}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:var(--c2);color:var(--ink);font:inherit;font-weight:500;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+textarea{min-height:76px;resize:vertical}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;font-weight:600;padding:6px 0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--lime);flex:none;padding:0}
+.btn{border:0;border-radius:99px;padding:12px 20px;background:var(--lime);color:#000;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:var(--c2);color:var(--ink);border:1px solid var(--line)}.btn.d{background:transparent;color:#ff6b6b;border:1px solid #ff6b6b}
+.btn.s{padding:8px 14px;font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.item{flex-wrap:wrap}.item .grow{flex:1 1 100px;min-width:0}.item b{display:block}.item .btn{padding:9px 15px;font-size:13px}
-.msg{color:var(--lime);font-size:14px;font-weight:700;min-height:20px;margin:4px 6px 10px}
-.ava{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:46px;box-shadow:0 10px 26px #0004}
-.emo{display:flex;gap:8px;flex-wrap:wrap}.emo button{width:46px;height:46px;border-radius:15px;border:2px solid transparent;background:var(--field);font-size:23px;cursor:pointer}
-.emo button.on{border-color:var(--lime)}
-.pcard{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.pcard h2{margin:0;font-size:28px;letter-spacing:-1px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#777;margin-right:8px}.dot.ok{background:var(--lime)}.dot.bad{background:#ff8a80}
-.note{color:var(--mut);font-size:12px;font-weight:500;margin-top:10px}
-
-.rowapp{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--cink);border-radius:26px;padding:14px 16px;cursor:pointer;border:0;width:100%;text-align:left;font:inherit;transition:transform .15s}
-.rowapp:active{transform:scale(.98)}
-.rowapp .g{flex:1;min-width:0}.rowapp h3{margin:0;font-size:17px;letter-spacing:-.3px}
-.pill{border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;white-space:nowrap}
-.b-removed{background:#ff8a80;color:#3a0a06}.b-back{background:var(--lime);color:#17200a}
-.rows{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.item .grow{flex:1 1 100px;min-width:0}.item b{display:block}
+.acts{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+.msg{color:var(--lime);font-size:14px;font-weight:700;min-height:20px;margin:2px 6px 10px}
+.note{color:var(--mut);font-size:12.5px;font-weight:500;margin-top:10px}
+.ava{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:var(--lime);color:#000}
+.emo{display:flex;gap:8px;flex-wrap:wrap}.emo button{width:46px;height:46px;border-radius:15px;border:2px solid var(--line);background:var(--c2);font-size:22px;cursor:pointer}.emo button.on{border-color:var(--lime)}
+.pcard{display:flex;gap:16px;align-items:center}.pcard h2{margin:0;font-size:26px;letter-spacing:-1px}
+.sw{width:56px;height:32px;border-radius:99px;border:0;background:#2a2a2a;position:relative;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--lime)}.sw.on:after{left:28px;background:#000}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:8px}.dot.ok{background:var(--lime)}.dot.bad{background:#ff6b6b}
+.steps{display:grid;gap:14px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.stp i{width:32px;height:32px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800;font-style:normal}
+.stp b{display:block;margin-bottom:6px}
+.nt{padding:14px 0;border-top:1px solid var(--line)}.nt:first-child{border:0}.nt b{display:block}.nt .sub{margin-top:2px}
 #sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sh-bg{position:absolute;inset:0;background:#000a;backdrop-filter:blur(4px)}
-.sh{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);color:var(--cink);border-radius:34px 34px 0 0;animation:up .28s ease}
+.sh-bg{position:absolute;inset:0;background:#000b;backdrop-filter:blur(5px)}
+.sh{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#0b0b0b;border:1px solid var(--line);border-radius:34px 34px 0 0;animation:up .26s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(min-width:640px){#sheet{align-items:center}.sh{border-radius:34px}}
-.sh-h{position:relative;display:grid;place-items:center;padding:42px 20px 30px;color:#111}
-.sh-h .ico{width:112px;height:112px;border-radius:32px;font-size:54px}
-.sh-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:#0002;color:#111;font-size:18px;cursor:pointer}
-.ipa{position:absolute;right:18px;bottom:14px;background:#111;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
-.sh-b{padding:22px 22px 26px}.sh-b h2{margin:2px 0 14px;font-size:34px;letter-spacing:-1.5px}
+.sh-h{position:relative;display:grid;place-items:center;padding:44px 20px 30px;background:radial-gradient(300px 160px at 50% 40%,rgba(184,255,58,.28),transparent 70%)}
+.sh-h .ico{width:112px;height:112px;border-radius:32px;font-size:54px;box-shadow:0 0 60px -10px rgba(184,255,58,.5)}
+.sh-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--c2);color:#fff;font-size:17px;cursor:pointer}
+.ipa{position:absolute;right:18px;bottom:14px;background:var(--lime);color:#000;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.sh-b{padding:20px 22px 26px}.sh-b h2{margin:2px 0 14px;font-size:34px;letter-spacing:-1.5px}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.meta div{background:var(--field);border-radius:18px;padding:10px 12px;font-weight:800;font-size:14px}.meta span{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.meta div{background:var(--c2);border-radius:18px;padding:10px 12px;font-weight:800;font-size:14px}.meta span{display:block;font-size:11px;color:var(--mut);font-weight:700}
 .sh-b p{color:#d2d2d2;font-size:15px;margin:0 0 16px}
-.big{display:block;text-align:center;background:var(--lime);color:#111;border-radius:99px;padding:17px;font-weight:800;font-size:17px;text-decoration:none}
-.big.off{background:var(--field);color:#888;pointer-events:none}
-.steps{counter-reset:s;display:grid;gap:12px;margin-bottom:6px}
-.stp{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
-.stp:before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:800}
-.stp b{display:block;margin-bottom:6px}
-a.btn{display:inline-block;text-decoration:none}
+.big{display:block;text-align:center;background:var(--lime);color:#000;border-radius:99px;padding:17px;font-weight:800;font-size:17px;text-decoration:none}
+.big.off{background:var(--c2);color:#777;pointer-events:none}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="#"><i>🏦</i>Fen Market</a>
-    <a class="me" href="#profile"><b id="me-a">＋</b><span id="me-n">Войти</span></a>
+    <a class="logo" href="#"><img class="lg" alt=""><span id="hn">Fen Market</span></a>
+    <a class="me" href="#settings"><b id="me-a">＋</b><span id="me-n">Войти</span></a>
   </header>
 
   <main id="pub">
+    <div class="notice" id="banner" hidden></div>
     <section class="hero">
+      <img class="lg" alt="">
       <small>ДЛЯ iOS</small>
-      <h1>Fen<br>Market</h1>
-      <p id="tag">Каталог приложений, удалённых из App Store. Узнавай, когда они пропали или вернулись, и скачивай IPA для iPhone.</p>
-      <a class="cta" href="#profile" id="cta">Создать профиль</a>
+      <h1 id="h1">Fen Market</h1>
+      <p id="tag"></p>
+      <div class="row" style="margin-top:0">
+        <button class="cta" id="inst" hidden>Установить приложение</button>
+        <a class="cta o" id="tgl" hidden target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
     </section>
     <div class="tiles">
-      <div class="tile" style="background:var(--pur)"><span>В каталоге</span><b id="s-all">0</b></div>
-      <div class="tile" style="background:var(--org)"><span>Удалено</span><b id="s-rem">0</b></div>
-      <div class="tile" style="background:var(--cy)"><span>Вернулось</span><b id="s-back">0</b></div>
+      <div class="tile"><b id="s-all">0</b><span>В каталоге</span></div>
+      <div class="tile"><b id="s-rem">0</b><span>Удалено</span></div>
+      <div class="tile"><b id="s-back">0</b><span>Вернулось</span></div>
     </div>
     <div class="notice" id="notice" hidden></div>
     <input class="search" id="q" type="search" placeholder="Найти банк или приложение" autocomplete="off">
@@ -130,47 +138,69 @@ a.btn{display:inline-block;text-decoration:none}
     <div class="rows" id="list"></div>
   </main>
 
-  <main id="profile" hidden>
+  <main id="inbox" hidden>
+    <section class="panel">
+      <h2>Уведомления</h2>
+      <div id="nlist"></div>
+      <div class="row"><button class="btn g s" id="n-clear">Очистить</button></div>
+    </section>
+  </main>
+
+  <main id="set" hidden>
     <section class="panel" id="reg">
-      <h2>Регистрация</h2>
+      <h2>Профиль</h2>
       <div class="f">
         <label class="full">Ник<input id="r-name" maxlength="24" placeholder="Как вас называть"></label>
         <label class="full">Аватар<div class="emo" id="r-emo"></div></label>
-        <label>Цвет профиля<input id="r-color" type="color" value="#b7a4fb"></label>
-        <label>Telegram (по желанию)<input id="r-tg" placeholder="@username"></label>
+        <label class="full">Telegram (по желанию)<input id="r-tg" placeholder="@username"></label>
       </div>
       <div class="row"><button class="btn" id="r-go">Создать профиль</button></div>
       <div class="msg" id="r-msg"></div>
-      <div class="note">Профиль хранится в этом браузере: так можно отмечать избранное и видеть, когда приложение вернулось.</div>
+      <div class="note">Профиль хранится в этом браузере: он нужен для избранного и уведомлений.</div>
     </section>
-    <div id="me-body" hidden>
-      <section class="panel">
-        <div class="pcard"><div class="ava" id="m-ava"></div><div><h2 id="m-name"></h2><div class="sub" id="m-sub"></div></div></div>
-        <div class="row"><button class="btn g" id="m-out">Удалить профиль</button></div>
-      </section>
-      <section class="panel"><h2>Избранное</h2><div class="rows" id="favs"></div></section>
-    </div>
-  </main>
+    <section class="panel" id="me-body" hidden>
+      <div class="pcard"><div class="ava" id="m-ava"></div><div><h2 id="m-name"></h2><div class="sub" id="m-sub"></div></div></div>
+      <div class="row"><button class="btn g s" id="m-out">Удалить профиль</button></div>
+    </section>
 
-  <main id="adm" hidden>
+    <section class="panel">
+      <h2>Уведомления</h2>
+      <div class="line"><b>Включить уведомления</b><button class="sw" id="nt-on" aria-label="Включить"></button></div>
+      <label class="chk"><input type="checkbox" id="p-new">Новые приложения в каталоге</label>
+      <label class="chk"><input type="checkbox" id="p-back">Приложение вернулось в App Store</label>
+      <label class="chk"><input type="checkbox" id="p-ann">Сообщения от админа</label>
+      <label class="chk"><input type="checkbox" id="p-fav">Только про избранное</label>
+      <div class="row"><button class="btn g s" id="nt-test">Проверить уведомление</button></div>
+      <div class="note" id="nt-st"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Приложение</h2>
+      <div class="line"><span id="inst-t">Установите Fen Market на телефон, как обычное приложение.</span></div>
+      <div class="row"><button class="btn" id="inst2" hidden>Установить</button></div>
+      <div class="note" id="inst-n"></div>
+    </section>
+
     <section class="panel" id="gate">
-      <h2>Вход для админа</h2>
+      <h2>Управление сайтом</h2>
       <label>Код доступа<input id="code" type="password" autocomplete="off" placeholder="Введите код"></label>
       <div class="row"><button class="btn" id="login">Войти</button></div>
       <div class="msg" id="gmsg"></div>
     </section>
+
     <div id="adminBody" hidden>
       <section class="panel">
         <h2>Подключение к GitHub</h2>
         <div class="steps">
-          <div class="stp"><div><b>Создайте токен</b><a class="btn" id="c-new" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=public_repo&description=Fen%20Market">Открыть GitHub →</a><div class="note">Форма уже заполнена. Внизу страницы нажмите «Generate token» и скопируйте токен (начинается с ghp_).</div></div></div>
-          <div class="stp"><div><b>Вставьте токен сюда</b><div class="f"><label>Токен<input id="c-token" type="password" autocomplete="off" placeholder="ghp_…"></label><label>Название репозитория<input id="c-repo" placeholder="fen-market"></label></div></div></div>
-          <div class="stp"><div><b>Подключите</b><div class="row" style="margin-top:0"><button class="btn" id="c-go">Подключить</button><button class="btn g" id="mk-repo" hidden>Создать репозиторий</button><button class="btn g" id="mk-pub" hidden>Опубликовать сайт</button></div></div></div>
+          <div class="stp"><i>1</i><div><b>Создайте токен</b><a class="btn s" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=public_repo&description=Fen%20Market">Открыть GitHub →</a><div class="note">Внизу страницы нажмите «Generate token» и скопируйте токен (ghp_…).</div></div></div>
+          <div class="stp"><i>2</i><div><b>Вставьте токен</b><div class="f"><label>Токен<input id="c-token" type="password" autocomplete="off" placeholder="ghp_…"></label><label>Репозиторий<input id="c-repo" placeholder="fen-market"></label></div></div></div>
+          <div class="stp"><i>3</i><div><b>Подключите</b><div class="row" style="margin-top:0"><button class="btn s" id="c-go">Подключить</button><button class="btn g s" id="mk-repo" hidden>Создать репозиторий</button><button class="btn g s" id="mk-pub" hidden>Опубликовать сайт</button></div></div></div>
         </div>
-        <div class="row"><button class="btn g" id="logout">Выйти из админки</button></div>
         <div class="note"><span class="dot" id="dot"></span><span id="conn">Не подключено</span></div>
         <div class="note" id="site-link"></div>
       </section>
+      <div class="msg" id="msg"></div>
+
       <section class="panel">
         <h2 id="formTitle">Добавить приложение</h2>
         <div class="f">
@@ -180,77 +210,106 @@ a.btn{display:inline-block;text-decoration:none}
           <label>Версия<input id="f-ver" placeholder="7.15.0"></label>
           <label>Дата<input id="f-date" type="date"></label>
           <label>Буква на иконке<input id="f-letter" maxlength="2"></label>
-          <label>Цвет иконки<input id="f-color" type="color" value="#f5c518"></label>
+          <label>Иконка (https, по желанию)<input id="f-icon" type="url" placeholder="https://…"></label>
           <label class="full">Описание<textarea id="f-desc"></textarea></label>
           <label class="full">Ссылка на IPA (https)<input id="f-ipa" type="url" placeholder="https://…"></label>
+          <label class="chk full"><input type="checkbox" id="f-pinned">Закрепить вверху списка</label>
+          <label class="chk full"><input type="checkbox" id="f-hidden">Скрыть с сайта (черновик)</label>
         </div>
         <div class="row"><button class="btn" id="save">Добавить</button><button class="btn g" id="cancel" hidden>Отмена</button></div>
       </section>
-      <div class="msg" id="msg"></div>
-      <section class="panel"><h2>Все приложения</h2><div id="alist"></div></section>
+
       <section class="panel">
-        <h2>Текст на главной</h2>
-        <label>Подзаголовок<textarea id="pf-bio"></textarea></label>
-        <div class="row"><button class="btn g" id="pf-save">Сохранить текст</button></div>
+        <h2>Все приложения <span class="sub" id="a-cnt"></span></h2>
+        <input class="search" id="a-q" type="search" placeholder="Поиск по списку" autocomplete="off">
+        <div id="alist"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Уведомление всем</h2>
+        <div class="f">
+          <label class="full">Заголовок<input id="n-t" maxlength="60" placeholder="Вернулся Т-Банк"></label>
+          <label class="full">Текст<textarea id="n-x" maxlength="240"></textarea></label>
+        </div>
+        <div class="row"><button class="btn" id="n-send">Отправить</button></div>
+        <div class="note">Люди получат его, когда откроют сайт или приложение. Для закрытого браузера нужен отдельный сервер.</div>
+        <div id="n-sent" style="margin-top:8px"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Настройки сайта</h2>
+        <div class="f">
+          <label class="full">Название<input id="s-name"></label>
+          <label class="full">Подзаголовок<textarea id="s-bio"></textarea></label>
+          <label class="full">Ссылка на Telegram (https)<input id="s-tg" type="url"></label>
+          <label class="full">Объявление вверху сайта<input id="s-banner" maxlength="120"></label>
+          <label class="chk full"><input type="checkbox" id="s-bon">Показывать объявление</label>
+        </div>
+        <div class="row"><button class="btn" id="s-save">Сохранить</button></div>
+      </section>
+
+      <section class="panel">
+        <h2>Резервная копия</h2>
+        <div class="row" style="margin-top:0"><button class="btn g s" id="bk-out">Скачать копию</button><label class="btn g s" style="display:inline-block">Загрузить копию<input id="bk-in" type="file" accept="application/json,.json" hidden></label><button class="btn g s" id="logout">Выйти из управления</button></div>
       </section>
     </div>
   </main>
 </div>
 <div id="sheet" hidden><div class="sh-bg" id="sh-bg"></div><div class="sh" id="sh"></div></div>
-<nav class="bar"><a href="#" id="n-pub">Каталог</a><a href="#profile" id="n-profile">Профиль</a><a href="#admin" id="n-adm">Админ</a></nav>
+<nav class="bar"><a href="#" id="n-pub">Каталог</a><a href="#inbox" id="n-inbox">Уведомления<span class="bdg" id="bdg" hidden>0</span></a><a href="#settings" id="n-set">Настройки</a></nav>
 
 <script>
 const $=s=>document.querySelector(s);
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v)}for(const c of k.flat())if(c!=null)e.append(c);return e};
 const safe=u=>/^https:\/\//i.test(u||'')?u:null;
-const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888';
 const fmt=d=>{const t=new Date(d);return d&&!isNaN(t)?t.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''};
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':fmt(t)};
+const LOGO='data:image/png;base64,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';
+document.querySelectorAll('img.lg').forEach(i=>i.src=LOGO);
 const HASH='c712e7b3c13245ab981e57d769b8086f805a2d63bbca37836e2de751949e95f4';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
-let data,q='',cat='all',editId=null,delId=null,unlocked=false,emo='🦊';
-let user=null;try{user=JSON.parse(ls.get('fm_user'))}catch{}
-try{unlocked=sessionStorage.getItem('fm_ok')==='1'}catch{}
-const SEED=[["sber","Сбербанк","#21a038","С","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["tbank","Т-Банк","#f5c518","Т","Банковское приложение. Файл .ipa для самостоятельной подписи и установки.","7.15.0"],["alfa","Альфа-Банк","#ef3124","А","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["rocket","Рокетбанк","#ff7a59","Р","Мобильный банк. Файл .ipa для самостоятельной подписи и установки."],["rzd","РЖД","#e21a1a","Р","Билеты на поезда. Файл .ipa для самостоятельной подписи и установки.","","service"]].map((x,i)=>({id:x[0],name:x[1],color:x[2],letter:x[3],desc:x[4],ver:x[5]||'',cat:x[6]||'bank',status:'removed',date:'',ipa:'',createdAt:1000-i}));
-const DEF={site:{bio:'Каталог приложений, удалённых из App Store. Узнавай, когда они пропали или вернулись, и скачивай IPA для iPhone.'},apps:SEED};
+const J=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v==null?d:v}catch{return d}};
+const tob64=s=>btoa(unescape(encodeURIComponent(s)));
+const buf64=ab=>{let s='';const u=new Uint8Array(ab);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+
+const SEED=[["sber","Сбербанк","С","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["tbank","Т-Банк","Т","Банковское приложение. Файл .ipa для самостоятельной подписи и установки.","7.15.0"],["alfa","Альфа-Банк","А","Банковское приложение. Файл .ipa для самостоятельной подписи и установки."],["rocket","Рокетбанк","Р","Мобильный банк. Файл .ipa для самостоятельной подписи и установки."],["rzd","РЖД","Р","Билеты на поезда. Файл .ipa для самостоятельной подписи и установки.","","service"]].map((x,i)=>({id:x[0],name:x[1],letter:x[2],desc:x[3],ver:x[4]||'',cat:x[5]||'bank',status:'removed',date:'',ipa:'',icon:'',pinned:false,hidden:false,createdAt:1000-i}));
+const DEF={site:{name:'Fen Market',bio:'Каталог приложений, удалённых из App Store. Узнавай, когда они пропали или вернулись, и скачивай IPA для iPhone.',tg:'',banner:'',bannerOn:false},apps:SEED,notices:[]};
 const EMO=['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐵'];
+let filled=false,data=DEF,q='',aq='',cat='all',editId=null,delId=null,unlocked=false,emo='🦊',swReg=null,dip=null;
+let user=J('fm_user',null),prefs={on:false,new:true,back:true,ann:true,fav:false,...J('fm_prefs',{})},inbox=J('fm_inbox',[]),unread=+ls.get('fm_unread')||0,state=J('fm_state',null);
+try{unlocked=sessionStorage.getItem('fm_ok')==='1'}catch{}
 
 /* ---------- GitHub ---------- */
 const B='https://api.github.com';
-const cfg=()=>{let l={};try{l=JSON.parse(ls.get('fm_cfg'))||{}}catch{}
-  const gh=location.hostname.endsWith('github.io'),o=gh?location.hostname.split('.')[0]:'';
+const cfg=()=>{const l=J('fm_cfg',{});const gh=location.hostname.endsWith('github.io'),o=gh?location.hostname.split('.')[0]:'';
   return{owner:l.owner||o,repo:l.repo||(gh?(location.pathname.split('/')[1]||location.hostname):''),branch:l.branch||'main',token:l.token||''}};
 const GH=(c,raw)=>({Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{})});
-const b64=s=>btoa(unescape(encodeURIComponent(s)));
-const norm=j=>j&&Array.isArray(j.apps)?{site:j.site||j.profile||{bio:''},apps:j.apps}:DEF;
+const norm=j=>j&&Array.isArray(j.apps)?{site:{...DEF.site,...(j.site||j.profile||{})},apps:j.apps,notices:Array.isArray(j.notices)?j.notices:[]}:DEF;
 const say=t=>$('#msg').textContent=t;
-function setConn(t,ok){$('#conn').textContent=t;$('#dot').className='dot '+(ok?'ok':'bad')}
+const setConn=(t,ok)=>{$('#conn').textContent=t;$('#dot').className='dot '+(ok?'ok':'bad')};
 
 async function load(){
   const c=cfg();let j=null;
-  if(c.owner&&c.repo){
-    for(const tok of c.token?[true,false]:[false]){
-      try{const r=await fetch(`${B}/repos/${c.owner}/${c.repo}/contents/apps.json?ref=${encodeURIComponent(c.branch)}`,{headers:GH(tok?c:{},true),cache:'no-store'});if(r.ok){j=await r.json();break}}catch{}
-    }
-  }
-  if(!j){try{const r=await fetch('apps.json?v='+Date.now());if(r.ok)j=await r.json()}catch{}}
-  if(!j){try{j=JSON.parse(ls.get('fm_cache'))}catch{}}
+  if(c.owner&&c.repo){for(const tok of c.token?[true,false]:[false]){
+    try{const r=await fetch(`${B}/repos/${c.owner}/${c.repo}/contents/apps.json?ref=${encodeURIComponent(c.branch)}`,{headers:GH(tok?c:{},true),cache:'no-store'});if(r.ok){j=await r.json();break}}catch{}}}
+  if(!j){try{const r=await fetch('apps.json?v='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch{}}
+  if(!j)j=J('fm_cache',null);
   if(j)ls.set('fm_cache',JSON.stringify(j));
-  data=norm(j);renderAll();
+  data=norm(j);renderAll();if(!filled){filled=true;fillAdmin()}await afterLoad();
 }
-async function putFile(c,path,text,note){
+async function putFile(c,path,content,note){
   const u=`${B}/repos/${c.owner}/${c.repo}/contents/${path}`;let sha;
   const g=await fetch(u+'?ref='+encodeURIComponent(c.branch),{headers:GH(c)});
   if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub '+g.status+': проверьте токен и название репозитория');
-  const p=await fetch(u,{method:'PUT',headers:GH(c),body:JSON.stringify({message:note,branch:c.branch,sha,content:b64(text)})});
+  const p=await fetch(u,{method:'PUT',headers:GH(c),body:JSON.stringify({message:note,branch:c.branch,sha,content})});
   if(!p.ok)throw new Error('GitHub '+p.status+': у токена нет права записи');
 }
 async function commit(next,note){
   const c=cfg();if(!c.token||!c.owner||!c.repo)throw new Error('сначала подключите GitHub (шаги выше)');
-  await putFile(c,'apps.json',JSON.stringify({site:next.site,apps:next.apps},null,2),note);
+  await putFile(c,'apps.json',tob64(JSON.stringify({site:next.site,apps:next.apps,notices:next.notices},null,2)),note);
   data=next;ls.set('fm_cache',JSON.stringify(next));renderAll();
 }
 async function run(next,note,ok){say('Отправляю на GitHub…');try{await commit(next,note);say('✓ '+ok);return true}catch(e){say('Ошибка: '+e.message);return false}}
-
 async function connect(){
   const token=$('#c-token').value.trim()||cfg().token,repo=$('#c-repo').value.trim()||cfg().repo||'fen-market';
   if(!token)return setConn('Вставьте токен на шаге 2',false);
@@ -275,47 +334,128 @@ async function mkRepo(){
     const r=await fetch(B+'/user/repos',{method:'POST',headers:GH(c),body:JSON.stringify({name:c.repo,description:'Fen Market',auto_init:true})});
     if(!r.ok&&r.status!==422)throw new Error('GitHub '+r.status);
     await new Promise(x=>setTimeout(x,1500));await connect();
-    await putFile(cfg(),'apps.json',JSON.stringify({site:data.site,apps:data.apps},null,2),'Первый запуск');
+    await putFile(cfg(),'apps.json',tob64(JSON.stringify({site:data.site,apps:data.apps,notices:data.notices},null,2)),'Первый запуск');
     say('✓ Репозиторий создан. Теперь нажмите «Опубликовать сайт».');
   }catch(e){say('Ошибка: '+e.message)}
 }
+const SITE=['index.html','sw.js','manifest.webmanifest','logo.png','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
 async function mkPub(){
-  const c=cfg();say('Публикую сайт…');
+  const c=cfg();
   try{
-    const src=await(await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
-    await putFile(c,'index.html',src,'Fen Market: сайт');
+    const base=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
+    for(const f of SITE){say(`Загружаю ${f}…`);const r=await fetch(base+f,{cache:'no-store'});if(!r.ok)throw new Error('не найден файл '+f+' рядом с сайтом');await putFile(c,f,buf64(await r.arrayBuffer()),'Fen Market: '+f)}
     const r=await fetch(`${B}/repos/${c.owner}/${c.repo}/pages`,{method:'POST',headers:GH(c),body:JSON.stringify({source:{branch:c.branch,path:'/'}})});
     if(!r.ok&&r.status!==409&&r.status!==422)throw new Error('не удалось включить Pages ('+r.status+')');
     say('✓ Готово. Сайт откроется по адресу ниже через 1–2 минуты.');
   }catch(e){say('Ошибка: '+e.message)}
 }
-const check=()=>{if(cfg().token)connect()};
+
+/* ---------- уведомления ---------- */
+function diff(seen,ann,d,p,favs){
+  const ev=[];
+  for(const a of d.apps){if(a.hidden)continue;const o=seen[a.id],fv=!p.fav||favs.includes(a.id);
+    if(o===undefined){if(p.new&&fv)ev.push({k:'new',t:'Новое в каталоге',b:a.name})}
+    else if(o!==a.status&&a.status==='back'&&p.back&&fv)ev.push({k:'back',t:'Вернулось в App Store',b:a.name})}
+  for(const n of d.notices||[])if(!ann.includes(n.id)&&p.ann)ev.push({k:'ann',t:n.title||'Fen Market',b:n.text||''});
+  return ev;
+}
+function saveState(){
+  ls.set('fm_state',JSON.stringify(state));
+  try{caches.open('fm-state').then(c=>c.put('state.json',new Response(JSON.stringify({...state,prefs,favs:user?user.favs:[]}))))}catch{}
+}
+async function afterLoad(){
+  const apps=data.apps.filter(a=>!a.hidden),seen=Object.fromEntries(apps.map(a=>[a.id,a.status])),ann=data.notices.map(n=>n.id);
+  if(!state){state={seen,ann};saveState();return}
+  const ev=diff(state.seen,state.ann,data,prefs,user?user.favs:[]);
+  state={seen,ann};saveState();
+  if(ev.length)await notify(ev);
+}
+async function show(t,b,tag){
+  const o={body:b,icon:'icon-192.png',badge:'icon-192.png',tag};
+  try{const r=swReg?await navigator.serviceWorker.ready:null;if(r)await r.showNotification(t,o);else new Notification(t,o)}catch{}
+}
+async function notify(ev){
+  const t=Date.now();
+  inbox=[...ev.map((e,i)=>({...e,id:t+'-'+i,at:t})),...inbox].slice(0,60);ls.set('fm_inbox',JSON.stringify(inbox));
+  unread+=ev.length;ls.set('fm_unread',unread);renderInbox();
+  if(prefs.on&&'Notification' in window&&Notification.permission==='granted')for(const e of ev.slice(0,4))await show(e.t,e.b,e.k+e.b);
+}
+const savePrefs=()=>{ls.set('fm_prefs',JSON.stringify(prefs));if(state)saveState()};
+function renderInbox(){
+  const b=$('#bdg');b.hidden=!unread;b.textContent=unread>99?'99+':unread;
+  const box=$('#nlist');box.replaceChildren();
+  if(!inbox.length)box.append(h('div',{class:'empty'},'Пока нет уведомлений. Здесь появятся новые приложения и сообщения от админа.'));
+  for(const n of inbox)box.append(h('div',{class:'nt'},h('b',{},n.t),h('div',{},n.b),h('div',{class:'sub'},ago(n.at))));
+}
+function renderNt(){
+  const ok='Notification' in window,perm=ok?Notification.permission:'unsupported';
+  $('#nt-on').className='sw'+(prefs.on&&perm==='granted'?' on':'');
+  for(const k of ['new','back','ann','fav'])$('#p-'+k).checked=!!prefs[k];
+  $('#nt-st').textContent=!ok?'Этот браузер не поддерживает уведомления. Новые события всё равно появятся на вкладке «Уведомления».':perm==='denied'?'Уведомления запрещены в настройках браузера. Разрешите их для этого сайта и включите переключатель снова.':prefs.on&&perm==='granted'?'Включено. Уведомление придёт, когда сайт или приложение открыто или свёрнуто. Когда браузер закрыт, на Android в установленном приложении проверка идёт раз в несколько часов.':'Выключено. Новые события всё равно появятся на вкладке «Уведомления».';
+}
+async function toggleNt(){
+  if(!('Notification' in window))return renderNt();
+  if(prefs.on&&Notification.permission==='granted'){prefs.on=false;savePrefs();return renderNt()}
+  const p=await Notification.requestPermission();
+  prefs.on=p==='granted';savePrefs();renderNt();
+  if(prefs.on){
+    await show('Fen Market','Уведомления включены','hello');
+    try{const r=swReg||await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.register('fm-check',{minInterval:6*3600*1000})}catch{}
+  }
+}
+$('#nt-on').onclick=toggleNt;
+for(const k of ['new','back','ann','fav'])$('#p-'+k).onchange=e=>{prefs[k]=e.target.checked;savePrefs()};
+$('#nt-test').onclick=async()=>{
+  if(!('Notification' in window))return;
+  if(Notification.permission!=='granted'){await toggleNt();return}
+  await show('Fen Market','Проверка: уведомления работают','test');$('#nt-st').textContent='Тестовое уведомление отправлено.';
+};
+$('#n-clear').onclick=()=>{inbox=[];ls.set('fm_inbox','[]');renderInbox()};
+
+/* ---------- установка ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;renderInstall()});
+addEventListener('appinstalled',()=>{dip=null;renderInstall()});
+function renderInstall(){
+  const can=!standalone&&(dip||isIOS);
+  $('#inst').hidden=!can;$('#inst2').hidden=!can;
+  $('#inst-t').textContent=standalone?'Fen Market установлен на этом устройстве ✓':'Установите Fen Market на телефон, как обычное приложение.';
+  $('#inst-n').textContent=standalone?'':dip?'':isIOS?'На iPhone: откройте сайт в Safari, нажмите «Поделиться» (квадрат со стрелкой), затем «На экран «Домой»». Уведомления на iPhone работают только в установленном приложении.':'Если кнопки нет: откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».';
+}
+async function install(){
+  if(dip){dip.prompt();try{await dip.userChoice}catch{}dip=null;renderInstall()}
+  else if(isIOS)alert('Нажмите «Поделиться» (квадрат со стрелкой) в Safari, затем «На экран «Домой»».');
+}
+$('#inst').onclick=install;$('#inst2').onclick=install;
 
 /* ---------- маршруты ---------- */
 function route(){
-  const r=location.hash.slice(1),k={admin:'adm',profile:'profile'}[r]||'pub';
-  for(const id of ['pub','profile','adm'])$('#'+id).hidden=id!==k;
-  $('#n-pub').className=k==='pub'?'on':'';$('#n-profile').className=k==='profile'?'on':'';$('#n-adm').className=k==='adm'?'on':'';
-  $('#gate').hidden=unlocked;$('#adminBody').hidden=!unlocked;scrollTo(0,0);
+  const r=location.hash.slice(1),k={inbox:'inbox',settings:'set',admin:'set'}[r]||'pub';
+  for(const id of ['pub','inbox','set'])$('#'+id).hidden=id!==k;
+  for(const [id,n] of [['n-pub','pub'],['n-inbox','inbox'],['n-set','set']])$('#'+id).className=k===n?'on':'';
+  $('#gate').hidden=unlocked;$('#adminBody').hidden=!unlocked;
+  if(k==='inbox'){unread=0;ls.set('fm_unread',0);renderInbox()}
+  scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 
 /* ---------- каталог ---------- */
-const sorted=()=>[...data.apps].sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
-const icon=a=>h('div',{class:'ico',style:`background:linear-gradient(145deg,${col(a.color)},color-mix(in srgb,${col(a.color)} 55%,#000))`},(a.letter||a.name||'?').slice(0,2));
+const sorted=(all)=>[...all].sort((x,y)=>(y.pinned?1:0)-(x.pinned?1:0)||(y.createdAt||0)-(x.createdAt||0));
+const icon=a=>h('div',{class:'ico'},safe(a.icon)?h('img',{src:a.icon,alt:'',referrerpolicy:'no-referrer'}):(a.letter||a.name||'?').slice(0,2));
 const isFav=id=>!!(user&&user.favs.includes(id));
 function toggleFav(id){
-  if(!user){closeSheet();location.hash='#profile';return}
-  user.favs=isFav(id)?user.favs.filter(x=>x!==id):[...user.favs,id];ls.set('fm_user',JSON.stringify(user));renderPub();renderProfile();
+  if(!user){closeSheet();location.hash='#settings';return}
+  user.favs=isFav(id)?user.favs.filter(x=>x!==id):[...user.favs,id];ls.set('fm_user',JSON.stringify(user));if(state)saveState();renderPub();
 }
-function rowApp(a){return h('button',{class:'rowapp',onclick:()=>openSheet(a)},icon(a),
+const rowApp=a=>h('button',{class:'rowapp',onclick:()=>openSheet(a)},icon(a),
   h('div',{class:'g'},h('h3',{},a.name),h('div',{class:'sub'},(a.cat==='service'?'Сервис':'Банк')+(a.ver?' · '+a.ver:''))),
-  isFav(a.id)?h('span',{style:'color:var(--org)'},'★'):null,
-  h('span',{class:'pill '+(a.status==='back'?'b-back':'b-removed')},a.status==='back'?'Вернулось':'Удалено'))}
+  isFav(a.id)?h('span',{style:'color:var(--lime)'},'★'):null,
+  h('span',{class:'pill '+(a.status==='back'?'b-back':'b-removed')},a.status==='back'?'Вернулось':'Удалено'));
 function openSheet(a){
-  const u=safe(a.ipa),back=a.status==='back',c=col(a.color);
+  const u=safe(a.ipa),back=a.status==='back';
   $('#sh').replaceChildren(
-    h('div',{class:'sh-h',style:`background:linear-gradient(160deg,${c},color-mix(in srgb,${c} 55%,#fff))`},h('button',{class:'sh-x',onclick:closeSheet},'✕'),icon(a),h('span',{class:'ipa'},'.ipa')),
+    h('div',{class:'sh-h'},h('button',{class:'sh-x',onclick:closeSheet},'✕'),icon(a),h('span',{class:'ipa'},'.ipa')),
     h('div',{class:'sh-b'},h('div',{class:'sub'},'Приложение для iOS'),h('h2',{},a.name),
       h('div',{class:'meta'},h('div',{},h('span',{},'Версия'),a.ver||'—'),h('div',{},h('span',{},'Тип'),a.cat==='service'?'Сервис':'Банк'),h('div',{},h('span',{},back?'Вернулось':'Удалено'),fmt(a.date)||'—')),
       a.desc?h('p',{},a.desc):null,
@@ -326,64 +466,79 @@ function openSheet(a){
 function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
 $('#sh-bg').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function renderPub(){
-  const all=sorted(),rem=all.filter(a=>a.status!=='back').length;
+  const s0=data.site,all=data.apps.filter(a=>!a.hidden),rem=all.filter(a=>a.status!=='back').length;
+  $('#hn').textContent=$('#h1').textContent=s0.name||'Fen Market';document.title=s0.name||'Fen Market';
+  $('#tag').textContent=s0.bio||'';
+  const tg=safe(s0.tg);$('#tgl').hidden=!tg;if(tg)$('#tgl').href=tg;
+  $('#banner').hidden=!(s0.bannerOn&&s0.banner);$('#banner').textContent=s0.banner||'';
   $('#s-all').textContent=all.length;$('#s-rem').textContent=rem;$('#s-back').textContent=all.length-rem;
-  if(data.site&&data.site.bio)$('#tag').textContent=data.site.bio;
-  $('#cta').hidden=!!user;
   const bk=user?all.filter(a=>isFav(a.id)&&a.status==='back'):[];
   $('#notice').hidden=!bk.length;if(bk.length)$('#notice').textContent='Из избранного вернулось в App Store: '+bk.map(a=>a.name).join(', ');
   const s=q.trim().toLowerCase(),box=$('#list');box.replaceChildren();
-  const list=all.filter(a=>(cat==='all'||(cat==='fav'?isFav(a.id):a.cat===cat))&&(!s||(a.name+' '+(a.desc||'')).toLowerCase().includes(s)));
+  const list=sorted(all).filter(a=>(cat==='all'||(cat==='fav'?isFav(a.id):a.cat===cat))&&(!s||(a.name+' '+(a.desc||'')).toLowerCase().includes(s)));
   if(!list.length)box.append(h('div',{class:'empty'},all.length?(cat==='fav'?'В избранном пока пусто':'Ничего не найдено'):'Пока пусто. Новые приложения появятся здесь.'));
   for(const a of list)box.append(rowApp(a));
 }
 
-/* ---------- профиль пользователя ---------- */
+/* ---------- профиль ---------- */
 function drawEmo(){const b=$('#r-emo');b.replaceChildren();for(const e of EMO)b.append(h('button',{class:e===emo?'on':'',type:'button',onclick:()=>{emo=e;drawEmo()}},e))}
 function renderProfile(){
   $('#reg').hidden=!!user;$('#me-body').hidden=!user;
   $('#me-a').textContent=user?user.emoji:'＋';$('#me-n').textContent=user?user.name:'Войти';
   if(!user)return;
-  const av=$('#m-ava');av.textContent=user.emoji;av.style.background=col(user.color);
-  $('#m-name').textContent=user.name;
-  $('#m-sub').textContent='В Fen Market с '+fmt(user.joined)+(user.tg?' · '+user.tg:'');
-  const f=$('#favs');f.replaceChildren();
-  const mine=data.apps.filter(a=>isFav(a.id));
-  if(!mine.length)f.append(h('div',{class:'empty'},'Нажмите ★ у приложения в каталоге, и оно появится здесь'));
-  for(const a of mine)f.append(rowApp(a));
+  $('#m-ava').textContent=user.emoji;$('#m-name').textContent=user.name;
+  $('#m-sub').textContent='В Fen Market с '+fmt(user.joined)+(user.tg?' · '+user.tg:'')+' · избранное: '+user.favs.length;
 }
 $('#r-go').onclick=()=>{
   const n=$('#r-name').value.trim();if(n.length<2){$('#r-msg').textContent='Ник должен быть от 2 символов';return}
-  user={name:n,emoji:emo,color:$('#r-color').value,tg:$('#r-tg').value.trim().slice(0,40),joined:Date.now(),favs:[]};
-  ls.set('fm_user',JSON.stringify(user));$('#r-msg').textContent='';renderAll();location.hash='';
+  user={name:n,emoji:emo,tg:$('#r-tg').value.trim().slice(0,40),joined:Date.now(),favs:[]};
+  ls.set('fm_user',JSON.stringify(user));$('#r-msg').textContent='';renderAll();
 };
 $('#m-out').onclick=()=>{if(!confirm('Удалить профиль и избранное на этом устройстве?'))return;user=null;ls.del('fm_user');renderAll()};
 
-/* ---------- админка ---------- */
+/* ---------- управление ---------- */
+const F=['name','cat','status','ver','date','letter','icon','desc','ipa','pinned','hidden'];
+const gv=k=>{const e=$('#f-'+k);return e.type==='checkbox'?e.checked:e.value.trim()};
+const sv=(k,v)=>{const e=$('#f-'+k);if(e.type==='checkbox')e.checked=!!v;else e.value=v||(k==='cat'?'bank':k==='status'?'removed':'')};
+function edit(a){editId=a.id;for(const k of F)sv(k,a[k]);$('#formTitle').textContent='Изменить приложение';$('#save').textContent='Сохранить';$('#cancel').hidden=false;$('#formTitle').scrollIntoView({behavior:'smooth'})}
+function reset(){editId=null;for(const k of F)sv(k,'');$('#formTitle').textContent='Добавить приложение';$('#save').textContent='Добавить';$('#cancel').hidden=true}
+const patch=(a,p,note,ok)=>run({...data,apps:data.apps.map(x=>x.id===a.id?{...x,...p}:x)},note+': '+a.name,ok);
+async function del(a){if(delId!==a.id){delId=a.id;renderAdmin();return}delId=null;await run({...data,apps:data.apps.filter(x=>x.id!==a.id)},'Удалено: '+a.name,'Удалено.')}
 function renderAdmin(){
-  const box=$('#alist');box.replaceChildren();const all=sorted();
-  if(!all.length){box.append(h('div',{class:'sub'},'Пока ничего нет.'));return}
+  const box=$('#alist');box.replaceChildren();
+  $('#a-cnt').textContent='('+data.apps.length+')';
+  const s=aq.trim().toLowerCase(),all=sorted(data.apps).filter(a=>!s||a.name.toLowerCase().includes(s));
+  if(!all.length)box.append(h('div',{class:'sub'},'Ничего нет.'));
   for(const a of all)box.append(h('div',{class:'item'},icon(a),
-    h('div',{class:'grow'},h('b',{},a.name),h('span',{class:'sub'},a.status==='back'?'Вернулось':'Удалено')),
-    h('div',{style:'display:flex;gap:6px;flex:none'},h('button',{class:'btn g',onclick:()=>edit(a)},'Изменить'),
-    h('button',{class:'btn '+(delId===a.id?'d':'g'),onclick:()=>del(a)},delId===a.id?'Точно?':'Удалить'))));
+    h('div',{class:'grow'},h('b',{},a.name),h('span',{class:'sub'},(a.status==='back'?'Вернулось':'Удалено')+(a.pinned?' · закреплено':'')+(a.hidden?' · скрыто':''))),
+    h('div',{class:'acts'},
+      h('button',{class:'btn g s',onclick:()=>edit(a)},'Изменить'),
+      h('button',{class:'btn g s',onclick:()=>patch(a,{status:a.status==='back'?'removed':'back',date:new Date().toISOString().slice(0,10)},'Статус','Статус изменён.')},a.status==='back'?'Снова удалено':'Вернулось'),
+      h('button',{class:'btn g s',onclick:()=>patch(a,{pinned:!a.pinned},'Закрепление','Готово.')},a.pinned?'Открепить':'Закрепить'),
+      h('button',{class:'btn g s',onclick:()=>patch(a,{hidden:!a.hidden},'Видимость','Готово.')},a.hidden?'Показать':'Скрыть'),
+      h('button',{class:'btn s '+(delId===a.id?'d':'g'),onclick:()=>del(a)},delId===a.id?'Точно?':'Удалить'))));
+  const ns=$('#n-sent');ns.replaceChildren();
+  for(const n of [...data.notices].reverse())ns.append(h('div',{class:'item'},h('div',{class:'grow'},h('b',{},n.title||'Fen Market'),h('span',{class:'sub'},n.text||'')),h('button',{class:'btn g s',onclick:()=>run({...data,notices:data.notices.filter(x=>x.id!==n.id)},'Удалено уведомление','Удалено.')},'Удалить')));
 }
-const F=['name','cat','status','ver','date','letter','color','desc','ipa'];
-const dflt=k=>k==='color'?'#f5c518':k==='cat'?'bank':k==='status'?'removed':'';
-function edit(a){editId=a.id;for(const k of F)$('#f-'+k).value=a[k]||dflt(k);$('#formTitle').textContent='Изменить приложение';$('#save').textContent='Сохранить';$('#cancel').hidden=false;scrollTo({top:0,behavior:'smooth'})}
-function reset(){editId=null;for(const k of F)$('#f-'+k).value=dflt(k);$('#formTitle').textContent='Добавить приложение';$('#save').textContent='Добавить';$('#cancel').hidden=true}
-async function del(a){if(delId!==a.id){delId=a.id;renderAdmin();return}delId=null;await run({...data,apps:data.apps.filter(x=>x.id!==a.id)},'Удалено: '+a.name,'Удалено. Сайт обновится сразу.')}
 $('#cancel').onclick=reset;
 $('#save').onclick=async()=>{
-  const v=k=>$('#f-'+k).value.trim();
-  if(!v('name'))return say('Укажите название');
-  if(v('ipa')&&!safe(v('ipa')))return say('Ссылка должна начинаться с https://');
+  if(!gv('name'))return say('Укажите название');
+  for(const k of ['ipa','icon'])if(gv(k)&&!safe(gv(k)))return say('Ссылки должны начинаться с https://');
   const old=data.apps.find(a=>a.id===editId),id=editId||'a'+Date.now().toString(36);
-  const d={id,name:v('name'),cat:v('cat'),status:v('status'),ver:v('ver'),date:v('date'),letter:v('letter')||v('name')[0].toUpperCase(),color:v('color'),desc:v('desc'),ipa:v('ipa'),createdAt:old?old.createdAt:Date.now()};
+  const d={id,createdAt:old?old.createdAt:Date.now()};for(const k of F)d[k]=gv(k);d.letter=d.letter||d.name[0].toUpperCase();
   const apps=old?data.apps.map(a=>a.id===id?d:a):[...data.apps,d];
-  if(await run({...data,apps},(old?'Изменено: ':'Добавлено: ')+d.name,(old?'Сохранено':'Добавлено')+'. Сайт обновится сразу.'))reset();
+  if(await run({...data,apps},(old?'Изменено: ':'Добавлено: ')+d.name,(old?'Сохранено.':'Добавлено.')))reset();
 };
-$('#pf-save').onclick=()=>run({...data,site:{bio:$('#pf-bio').value.trim()}},'Обновлён текст','Текст сохранён.');
+$('#a-q').oninput=e=>{aq=e.target.value;renderAdmin()};
+$('#n-send').onclick=async()=>{
+  const t=$('#n-t').value.trim(),x=$('#n-x').value.trim();if(!t&&!x)return say('Введите заголовок или текст');
+  const n={id:'n'+Date.now().toString(36),title:t||'Fen Market',text:x,date:Date.now()};
+  if(await run({...data,notices:[...data.notices,n].slice(-30)},'Уведомление: '+n.title,'Уведомление отправлено.')){$('#n-t').value='';$('#n-x').value=''}
+};
+$('#s-save').onclick=()=>{const tg=$('#s-tg').value.trim();if(tg&&!safe(tg))return say('Ссылка Telegram должна начинаться с https://');
+  run({...data,site:{name:$('#s-name').value.trim()||'Fen Market',bio:$('#s-bio').value.trim(),tg,banner:$('#s-banner').value.trim(),bannerOn:$('#s-bon').checked}},'Настройки сайта','Настройки сохранены.')};
+$('#bk-out').onclick=()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),download:'fen-market-backup.json'});document.body.append(a);a.click();a.remove()};
+$('#bk-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.apps))throw new Error('в файле нет списка apps');await run(norm(j),'Загружена копия','Копия загружена.')}catch(x){say('Ошибка: '+x.message)}e.target.value=''};
 $('#c-go').onclick=connect;$('#mk-repo').onclick=mkRepo;$('#mk-pub').onclick=mkPub;
 $('#logout').onclick=()=>{unlocked=false;try{sessionStorage.removeItem('fm_ok')}catch{}route()};
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -391,16 +546,23 @@ async function login(){
   let ok=false;try{ok=(await sha($('#code').value))===HASH}catch{}
   if(!ok){$('#gmsg').textContent='Неверный код';return}
   unlocked=true;try{sessionStorage.setItem('fm_ok','1')}catch{}
-  $('#code').value='';$('#gmsg').textContent='';fillAdmin();route();check();
+  $('#code').value='';$('#gmsg').textContent='';fillAdmin();route();if(cfg().token)connect();
 }
 $('#login').onclick=login;$('#code').onkeydown=e=>{if(e.key==='Enter')login()};
-function fillAdmin(){const c=cfg();$('#c-repo').value=c.repo||'';$('#c-token').value=c.token;$('#pf-bio').value=(data.site&&data.site.bio)||''}
+function fillAdmin(){
+  const c=cfg(),s=data.site;$('#c-repo').value=c.repo||'';$('#c-token').value=c.token;
+  $('#s-name').value=s.name||'';$('#s-bio').value=s.bio||'';$('#s-tg').value=s.tg||'';$('#s-banner').value=s.banner||'';$('#s-bon').checked=!!s.bannerOn;
+}
 
-function renderAll(){renderPub();renderProfile();renderAdmin();fillAdmin()}
+function renderAll(){renderPub();renderProfile();renderAdmin();renderInbox();renderNt();renderInstall()}
 $('#q').oninput=e=>{q=e.target.value;renderPub()};
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderPub()};
 
-data=DEF;drawEmo();route();renderAll();load();if(unlocked)check();
+/* ---------- запуск ---------- */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
+drawEmo();route();renderAll();fillAdmin();load();
+setInterval(()=>{if(document.visibilityState==='visible')load()},120000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 </script>
 </body>
 </html>
